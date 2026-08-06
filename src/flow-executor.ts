@@ -223,13 +223,14 @@ export class FlowExecutor {
             throw new Error(`Flow file not found: ${absolutePath}`);
         }
         
-        // Use dynamic import for ES modules
-        // Add timestamp to bust cache during development
+        // Use dynamic import for ES modules. A timestamp cache-buster is NOT
+        // appended — Node's ESM loader rejects query strings on file:// URLs
+        // ("Invalid file URL"). For dev cache-busting, write the flow to a
+        // fresh path instead.
         const fileUrl = pathToFileURL(absolutePath).href;
-        const cacheBuster = `?t=${Date.now()}`;
-        
+
         try {
-            const module = await import(fileUrl + cacheBuster);
+            const module = await import(fileUrl);
             
             // Support both default export and named 'flow' export
             const flowFn = module.default || module.flow;

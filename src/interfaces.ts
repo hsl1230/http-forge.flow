@@ -60,8 +60,6 @@ export interface ForgeResponse extends HttpResponse {
         headers: Record<string, string>;
         body?: string;
     };
-    /** Cookies returned by the response */
-    cookies: Record<string, string>;
 }
 
 // ============================================================

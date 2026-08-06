@@ -46,7 +46,7 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@http-forge/core": "file:../core",
+    "@http-forge/core": "file:../http-forge.core",
     "commander": "^12.0.0",
     "glob": "^10.3.10",
     "picocolors": "^1.0.0"

@@ -305,31 +305,8 @@ function toForgeResponse(request: any, response: HttpResponse): ForgeResponse {
             headers: request.headers,
             body: request.body
         },
-        cookies: parseCookies(response.headers)
+        cookies: response.cookies
     };
-}
-
-/**
- * Parse cookies from response headers
- */
-function parseCookies(headers: Record<string, string>): Record<string, string> {
-    const cookies: Record<string, string> = {};
-    const setCookie = headers['set-cookie'] || headers['Set-Cookie'];
-    
-    if (!setCookie) return cookies;
-    
-    // Handle both single and multiple Set-Cookie headers
-    const cookieStrings = Array.isArray(setCookie) ? setCookie : [setCookie];
-    
-    for (const cookie of cookieStrings) {
-        const [nameValue] = cookie.split(';');
-        const [name, value] = nameValue.split('=');
-        if (name && value) {
-            cookies[name.trim()] = value.trim();
-        }
-    }
-    
-    return cookies;
 }
 
 /**
