@@ -1,0 +1,67 @@
+{
+  "name": "@http-forge/standalone",
+  "version": "0.1.1",
+  "description": "HTTP Forge standalone runner for .flow.js files",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "http-forge": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "http-forge",
+    "http forge",
+    "http",
+    "api",
+    "testing",
+    "api testing",
+    "postman alternative",
+    "openapi",
+    "graphql",
+    "automation",
+    "ci",
+    "mcp",
+    "flow",
+    "standalone",
+    "cli",
+    "runner"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@http-forge/core": "file:../core",
+    "commander": "^12.0.0",
+    "glob": "^10.3.10",
+    "picocolors": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^3.2.7"
+  },
+  "optionalDependencies": {
+    "mac-ca": "^2.0.3",
+    "win-ca": "^3.5.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
